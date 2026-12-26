@@ -33,7 +33,7 @@ export default function Ask({ name, active, onYes, onDodge }: Props) {
     onDodge(next);
   };
 
-  const yesScale = Math.min(1 + tries * 0.14, 2.1);
+  const yesScale = Math.min(1 + tries * 0.08, 1.4);
   const noLabel = NO_LINES[Math.min(tries, NO_LINES.length - 1)];
   const sub = SUB_LINES[Math.min(Math.floor(tries / 2), SUB_LINES.length - 1)];
 
@@ -53,15 +53,15 @@ export default function Ask({ name, active, onYes, onDodge }: Props) {
 
   return (
     <div className="card">
-      <div className="sticker">🌷</div>
-      <p className="eyebrow">Hey {name},</p>
+      <div className="sticker">{name.charAt(0).toUpperCase()}</div>
+      <p className="eyebrow">For {name}</p>
       <h1 className="question">
-        Will you go on a <em>date</em> with me?
+        Will you go <em>out</em> with me?
       </h1>
       <p className="sub">{sub}</p>
       <div className="choices">
         <button ref={yesRef} className="btn btn-yes" style={{ transform: `scale(${yesScale})` }} onClick={onYes}>
-          Yes{tries > 2 ? " 💖" : ""}
+          Yes{tries > 2 ? " ♥" : ""}
         </button>
         {!pos && noButton}
       </div>

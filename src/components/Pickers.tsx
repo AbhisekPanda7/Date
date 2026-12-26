@@ -21,9 +21,9 @@ export function DayPicker({ value, onChange, onNext }: PickProps) {
 
   return (
     <div className="card">
-      <p className="eyebrow">Wait, really? ♥</p>
+      <p className="eyebrow">You said yes</p>
       <h2 className="title">
-        Okay — <em>when</em> are you free?
+        <em>When</em> are you free?
       </h2>
       <div className="days">
         {days.map((d) => (
@@ -44,9 +44,9 @@ export function DayPicker({ value, onChange, onNext }: PickProps) {
 export function PlanPicker({ value, onChange, onNext }: PickProps) {
   return (
     <div className="card">
-      <p className="eyebrow">Your call</p>
+      <p className="eyebrow">Your choice</p>
       <h2 className="title">
-        What sounds <em>fun</em>?
+        What shall we <em>do</em>?
       </h2>
       <div className="plans">
         {PLANS.map((p) => (
@@ -92,7 +92,7 @@ export function TimePicker({ value, onChange, onNext, note, onNote }: TimeProps)
 
   return (
     <div className="card">
-      <p className="eyebrow">Almost there</p>
+      <p className="eyebrow">One last thing</p>
       <h2 className="title">
         What <em>time</em> works?
       </h2>

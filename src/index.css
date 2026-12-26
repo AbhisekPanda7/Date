@@ -13,7 +13,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
+html, body { min-height: 100%; }
 
 body {
   font-family: "Inter", system-ui, sans-serif;
@@ -352,3 +352,186 @@ textarea:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* =========================================================
+   PREMIUM LAYER — champagne + wine, editorial type, fine detail
+   ========================================================= */
+:root {
+  --cream: #fbf5ef;
+  --rose: #c8466a;
+  --rose-deep: #9e2a4b;
+  --wine: #2e1219;
+  --ink: #2f2226;
+  --muted: #8a7479;
+  --gold: #b08d57;
+  --gold-soft: #d9c29a;
+  --card: rgba(255, 252, 248, 0.86);
+  --shadow: 0 50px 90px -40px rgba(70, 15, 30, .45), 0 18px 36px -18px rgba(70, 15, 30, .25);
+  --radius: 30px;
+}
+
+html, body { background: var(--cream); }
+/* gradient lives on a fixed layer so it always fills the screen and never tiles */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 700px at 15% -10%, #f6dfe2 0%, transparent 60%),
+    radial-gradient(900px 650px at 105% 110%, #f1dcc8 0%, transparent 60%);
+}
+/* subtle film grain for a print-like finish */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: .07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Eyebrows become refined small caps with gold rules */
+.eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  width: 28px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft));
+}
+.eyebrow::after { background: linear-gradient(90deg, var(--gold-soft), transparent); }
+
+.question, .title { font-weight: 400; letter-spacing: -0.025em; color: var(--wine); }
+.question { font-size: clamp(2.4rem, 7.5vw, 3.5rem); line-height: 1.04; margin-bottom: 18px; }
+.title.big { font-size: clamp(2.8rem, 9vw, 3.8rem); }
+em { color: var(--rose); font-weight: 400; }
+.sub { font-size: .95rem; margin-bottom: 34px; }
+
+/* Card: glass with an inset hairline frame */
+.card {
+  border: 1px solid rgba(255, 255, 255, .95);
+  padding: 56px 38px 40px;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(176, 141, 87, .28);
+  border-radius: calc(var(--radius) - 10px);
+  pointer-events: none;
+}
+
+/* Wax-seal monogram in place of the emoji sticker */
+.sticker {
+  top: -30px;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: #f7e6d0;
+  background: radial-gradient(circle at 32% 28%, #d0587a, #8d1f3f 70%);
+  box-shadow: 0 10px 22px -6px rgba(110, 20, 45, .55), inset 0 -4px 8px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.2);
+  filter: none;
+  animation: none;
+  transform: translateX(-50%);
+}
+.sticker::after {
+  content: "";
+  position: absolute; inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(247, 230, 208, .45);
+}
+
+/* Buttons */
+.btn { font-weight: 500; letter-spacing: .02em; }
+.btn:focus { outline: none; }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+.btn-yes, .btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c8466a 0%, #9e2a4b 100%);
+  box-shadow: 0 14px 30px -12px rgba(158, 42, 75, .7), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn-yes::after, .btn-primary::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-20deg);
+  animation: sheen 3.8s ease-in-out infinite;
+}
+.btn-primary:disabled::after { display: none; }
+.btn-yes:hover, .btn-primary:not(:disabled):hover { box-shadow: 0 18px 36px -12px rgba(158, 42, 75, .8), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn-yes { padding: 16px 44px; transform-origin: center; }
+
+.btn-no { background: rgba(255,255,255,.7); border: 1px solid rgba(176, 141, 87, .35); color: var(--muted); }
+
+.btn-ghost { color: var(--rose-deep); border: 1px solid rgba(176, 141, 87, .4); }
+.btn-ghost:hover { background: rgba(176, 141, 87, .08); }
+
+/* Options */
+.opt { border: 1px solid #eadfd8; border-radius: 16px; background: rgba(255,255,255,.75); }
+.opt:hover { border-color: var(--gold-soft); }
+.opt.selected { background: #fff; border-color: var(--rose); box-shadow: 0 0 0 3px rgba(200, 70, 106, .12), 0 8px 18px -10px rgba(158, 42, 75, .4); }
+.opt .dnum { font-weight: 400; }
+.custom-time { border-color: #e2d2c2; }
+.custom-time.selected { background: #fff; box-shadow: 0 0 0 3px rgba(200, 70, 106, .12); }
+textarea, .custom-time input[type="time"] { border: 1px solid #eadfd8; }
+
+/* Ticket */
+.ticket-body { border-top: 1px solid rgba(176,141,87,.35); border-bottom: 1px solid rgba(176,141,87,.35); }
+.ticket-row span { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); align-self: center; }
+.ticket-row strong { font-family: "Fraunces", serif; font-weight: 400; font-size: 1.1rem; }
+.signoff { font-size: 1.6rem; color: var(--rose); }
+
+/* Envelope in the new palette */
+.env-back { background: #a63a58; }
+.env-front { background: linear-gradient(160deg, #d9748f, #c25a77); }
+.env-front::after { background: #e08aa1; }
+.env-flap { background: #cc6582; }
+.env-seal { background: radial-gradient(circle at 32% 28%, #d0587a, #8d1f3f 70%); color: #f7e6d0; font-family: "Fraunces", serif; font-style: italic; }
+.envelope::after {
+  content: "";
+  position: absolute; left: 10%; right: 10%; bottom: -26px; height: 18px;
+  background: radial-gradient(closest-side, rgba(70,15,30,.25), transparent);
+  filter: blur(4px);
+}
+.letter-name { color: var(--rose-deep); }
+.hint { margin-top: 44px; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+
+.progress span { background: #e7d6c6; }
+.progress span.on { background: var(--rose); }
+
+@keyframes sheen { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+@media (max-width: 420px) {
+  .card { padding: 50px 24px 32px; }
+}
+
+/* Only the visible step decides the page height; hidden steps float centred while they fade out */
+.stage { overflow: clip; }
+.step:not(.active) {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  margin-inline: auto;
+  translate: 0 -50%;
+}
+
+/* Progress dots sit at the bottom of the page, not over the card, when a step is taller than the screen */
+body { position: relative; }
+.progress { position: absolute; bottom: 20px; }

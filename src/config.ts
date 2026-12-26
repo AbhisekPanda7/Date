@@ -32,18 +32,18 @@ export const TIMES = ["11:00 AM", "1:00 PM", "4:00 PM", "6:00 PM", "7:30 PM", "9
 export const NO_LINES = [
   "No",
   "Are you sure?",
-  "Really sure?",
-  "Think again 🥺",
-  "Last chance!",
-  "You're breaking my heart",
-  "Nope, can't click me",
-  "Just press yes 😌",
+  "Think about it",
+  "Maybe reconsider?",
+  "Not this button",
+  "Try the other one",
+  "Still no?",
+  "Just say yes",
 ];
 
 export const SUB_LINES = [
-  "I promise good company and at least one terrible joke.",
-  "Hmm, that button seems a little shy…",
-  "The yes button is getting bigger. Just saying.",
-  "I'll even let you pick the place.",
-  "Okay I'm not giving up that easily 😄",
+  "Just you, me, and an evening worth remembering.",
+  "That button seems a little shy…",
+  "The other one is looking rather tempting now.",
+  "You can even choose where we go.",
+  "I'm not giving up that easily.",
 ];

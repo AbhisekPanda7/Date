@@ -11,7 +11,7 @@ export default function Envelope({ name, onOpen }: { name: string; onOpen: () =>
 
   return (
     <>
-      <p className="eyebrow">You've got mail</p>
+      <p className="eyebrow">A note for you</p>
       <button className={`envelope${open ? " open" : ""}`} onClick={handle} aria-label="Open the letter">
         <span className="env-back" />
         <span className="env-letter">
@@ -20,7 +20,7 @@ export default function Envelope({ name, onOpen }: { name: string; onOpen: () =>
         </span>
         <span className="env-front" />
         <span className="env-flap" />
-        <span className="env-seal">♥</span>
+        <span className="env-seal">{name.charAt(0).toUpperCase()}</span>
       </button>
       <p className="hint">tap the envelope</p>
     </>

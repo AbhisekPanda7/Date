@@ -8,7 +8,7 @@ export default function Ticket({ day, plan, time, note }: Props) {
   const cleanNote = note.trim();
 
   const message =
-    `Yes! It's a date 💕\n\n📅 ${day}\n✨ ${plan}\n⏰ ${time}` + (cleanNote ? `\n📝 ${cleanNote}` : "");
+    `Yes! I'd love to go out with you 💕\n\n📅 ${day}\n✨ ${plan}\n⏰ ${time}` + (cleanNote ? `\n📝 ${cleanNote}` : "");
 
   const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
 

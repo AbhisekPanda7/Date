@@ -13,7 +13,7 @@ type SceneProps = {
   showHero: boolean;
 };
 
-const PALETTE = ["#f2557a", "#ff8fab", "#ffb3c6", "#d63a62", "#ffc2a8", "#ff6f91"];
+const PALETTE = ["#c8466a", "#e08aa1", "#f0c4cf", "#9e2a4b", "#d9c29a", "#b05a74"];
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 /* ---------------- Floating background hearts ---------------- */
@@ -154,12 +154,12 @@ function HeroHeart({ geometry, nerves, visible }: { geometry: THREE.BufferGeomet
   return (
     <mesh ref={ref} geometry={geometry} position={[0, 0.4, -1]}>
       <meshPhysicalMaterial
-        color="#f2557a"
+        color="#c8466a"
         roughness={0.18}
         clearcoat={1}
         clearcoatRoughness={0.08}
         sheen={1}
-        sheenColor="#ffd0dc"
+        sheenColor="#f3d9c4"
         emissive="#7a0f2c"
         emissiveIntensity={0.25}
       />
